@@ -1,0 +1,99 @@
+/* ========== Reset mínimo ========== */
+*{box-sizing:border-box} html,body{height:100%}
+body{margin:0;font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+     background:#f6f7f9;color:#0d2b3e}
+
+/* ========== Topbar / Layout ========== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;
+  justify-content:space-between;background:#fff;border-bottom:1px solid #e9eef3;
+  padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand::before{content:"";width:24px;height:24px;border-radius:6px;background:#0d2b3e;display:inline-block}
+
+.topbar nav a{margin-left:12px;padding:8px 10px;border-radius:8px;text-decoration:none;
+  color:#0d2b3e;border:1px solid transparent}
+.topbar nav a:hover{background:#f0f4f8;border-color:#dde5ec}
+.topbar nav a.active{background:#0d2b3e;color:#fff}
+
+/* ========== Contenido ========== */
+.container{max-width:1080px;margin:22px auto;padding:0 16px}
+
+.card{background:#fff;border:1px solid #e9eef3;border-radius:12px;padding:16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2,.card h3{margin:0 0 10px 0}
+
+/* ========== Formularios ========== */
+.grid{display:grid;gap:12px}
+.grid.cols-2{grid-template-columns:1fr 1fr}
+.input, select{width:100%;padding:10px 12px;border:1px solid #cfd7e3;border-radius:10px;background:#fff}
+label{font-size:.92rem;color:#0f2740b3}
+
+/* ========== Tabla ========== */
+.table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden}
+.table th,.table td{padding:10px 12px;border-bottom:1px solid #e9eef3;text-align:left}
+.table thead th{background:#f7fafc;color:#0d2b3e;font-weight:700}
+
+/* ========== Botones ========== */
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid #0d2b3e;
+  background:#0d2b3e;color:#fff;text-decoration:none;cursor:pointer}
+.btn.secondary{background:#fff;color:#0d2b3e}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+
+/* ========== Helpers ========== */
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;background:#eef6ff;color:#0d2b3e;font-size:.85rem}
+.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+
+/* ===== Dashboard ===== */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:center;position:relative}
+.kpi-label{font-size:.85rem;color:#4a5a6b}
+.kpi-value{font-size:1.6rem;font-weight:800;color:#0d2b3e}
+.kpi-value.neg{color:#b42318}
+.role-badge{position:absolute;right:16px;top:16px}
+
+.tiles{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
+.tile{display:block;background:#fff;border:1px solid #e9eef3;border-radius:14px;padding:14px;
+      text-decoration:none;color:#0d2b3e;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:.15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,24,40,.08)}
+.tile-emoji{font-size:26px}
+.tile-title{font-weight:800;margin-top:6px}
+.tile-desc{font-size:.92rem;color:#5a6d7e;margin-top:2px}
+
+/* ===== Vars & focus ===== */
+:root{
+  --brand:#0d2b3e; --ink:#0d2b3e; --muted:#5a6d7e; --line:#e9eef3; --bg:#f6f7f9;
+  --ok:#067647; --warn:#b54708; --danger:#b42318;
+}
+.input:focus, select:focus{outline:3px solid rgba(13,43,62,.15); border-color:#9fb3c8}
+
+/* ===== Botones extra ===== */
+.btn.success{background:var(--ok);border-color:var(--ok)}
+.btn.warning{background:var(--warn);border-color:var(--warn)}
+.btn.danger{background:var(--danger);border-color:var(--danger)}
+.btn.link{background:transparent;border-color:transparent;color:var(--brand);padding:0}
+
+/* ===== Alerts ===== */
+.alert{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.alert.ok{border-color:#c6f1da;background:#f0fdf4}
+.alert.warn{border-color:#ffe3b3;background:#fff7ed}
+.alert.danger{border-color:#ffd3d3;background:#fff5f5}
+
+/* ===== Tablas compactas + acciones ===== */
+.table .actions{white-space:nowrap}
+.table .actions .btn{padding:6px 10px;font-size:.92rem}
+
+/* ===== Tarjetas con badge opcional ===== */
+.tile .badge{position:absolute;right:12px;top:12px}
+.tile{position:relative}
+
+/* ===== Topbar sombra ligera ===== */
+.topbar{box-shadow:0 1px 2px rgba(16,24,40,.04)}
+
+/* ===== Empty state ===== */
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+/* ===== Responsive ===== */
+@media (max-width: 720px){
+  .kpis{grid-template-columns:1fr}
+  .container{padding:0 12px}
+  .topbar nav a{margin-left:8px}
+}
